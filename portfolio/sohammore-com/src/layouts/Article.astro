@@ -1,0 +1,32 @@
+---
+import Base from "./Base.astro";
+const { frontmatter } = Astro.props;
+const { title, dek, meta, stack, repo, backHref = "/projects/", backLabel = "All projects" } = frontmatter;
+---
+
+<Base title={`${title} — Soham More`} description={dek}>
+  <header style="padding: 3.5rem 0 0; max-width: 40rem;">
+    {meta && <span class="eyebrow">{meta}</span>}
+    <h1>{title}</h1>
+    {dek && <p class="lede">{dek}</p>}
+  </header>
+
+  <article class="prose">
+    <slot />
+    {
+      stack && (
+        <p class="stack">
+          <strong>Built with</strong> {stack}
+          {repo && (
+            <>
+              {" · "}
+              <a href={repo}>Source</a>
+            </>
+          )}
+        </p>
+      )
+    }
+  </article>
+
+  <a class="backlink" href={backHref}>← {backLabel}</a>
+</Base>

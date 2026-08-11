@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+const posts = (await Astro.glob("./*.md")).sort(
+  (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99)
+);
+---
+
+<Base title="Writing — Soham More">
+  <header style="padding: 3.5rem 0 2.5rem; max-width: 40rem;">
+    <span class="eyebrow">Writing</span>
+    <h1>Notes on failures worth keeping.</h1>
+    <p class="lede">
+      Short write-ups of bugs and measurement problems I ran into, and how I
+      established what was actually true.
+    </p>
+  </header>
+
+  <ul class="entries">
+    {
+      posts.map((p) => (
+        <li>
+          <a class="row" href={p.url}>
+            <span class="title">{p.frontmatter.title}</span>
+            <p class="dek">{p.frontmatter.dek}</p>
+            <span class="meta">{p.frontmatter.meta}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

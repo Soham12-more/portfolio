@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+const projects = (await Astro.glob("./*.md")).sort(
+  (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99)
+);
+---
+
+<Base title="Projects — Soham More">
+  <header style="padding: 3.5rem 0 2.5rem; max-width: 40rem;">
+    <span class="eyebrow">Projects</span>
+    <h1>Things I built, and what went wrong in them.</h1>
+    <p class="lede">
+      Each of these has a section on what broke. That part is usually the
+      interesting part.
+    </p>
+  </header>
+
+  <ul class="entries">
+    {
+      projects.map((p) => (
+        <li>
+          <a class="row" href={p.url}>
+            <span class="title">{p.frontmatter.title}</span>
+            <p class="dek">{p.frontmatter.dek}</p>
+            <span class="meta">{p.frontmatter.meta}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

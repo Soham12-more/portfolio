@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+
+const { title, description = "Soham More — backend and systems engineering. Java, Spring Boot, and the bugs that don't announce themselves." } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href) => (path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="masthead">
+        <a class="wordmark" href="/">Soham More</a>
+        <a href="/projects/" aria-current={isCurrent("/projects")}>Projects</a>
+        <a href="/writing/" aria-current={isCurrent("/writing")}>Writing</a>
+        <a href="/about/" aria-current={isCurrent("/about")}>About</a>
+        <a href="https://github.com/Soham12-more">GitHub</a>
+      </nav>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="colophon">
+        <span>Soham More</span>
+        <a href="mailto:sohamrmore@gmail.com">sohamrmore@gmail.com</a>
+        <a href="https://github.com/Soham12-more">github.com/Soham12-more</a>
+      </footer>
+    </div>
+  </body>
+</html>

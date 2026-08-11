@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A banking API that refuses to create money — Soham More</title><meta name="description" content="A Spring Boot REST API with a double-entry ledger, built to survive concurrent transfers, duplicate requests, and its own bugs."><link rel="canonical" href="https://sohammore.com/projects/banking-api/"><meta property="og:title" content="A banking API that refuses to create money — Soham More"><meta property="og:description" content="A Spring Boot REST API with a double-entry ledger, built to survive concurrent transfers, duplicate requests, and its own bugs."><meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>:root{--ground: #e7eaee;--surface: #f2f4f6;--ink: #171c24;--ink-soft: #515c69;--ink-faint: #7b8794;--rule: #c3cbd4;--debit: #a32118;--credit: #17614f;--display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;--body: "Literata", Georgia, "Times New Roman", serif;--mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;--measure: 34rem;--margin-w: 18rem;--gap: 3rem}*,*:before,*:after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;font-optical-sizing:auto}::selection{background:var(--ink);color:var(--ground)}.shell{max-width:62rem;margin:0 auto;padding:0 1.75rem}.masthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.75rem;padding:2rem 0 1.25rem;border-bottom:1px solid var(--rule)}.masthead a{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}.masthead a:hover,.masthead a[aria-current=page]{color:var(--ink);border-bottom-color:var(--debit)}.masthead .wordmark{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-right:auto;border:0}.colophon{margin-top:5rem;padding:1.5rem 0 3rem;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.75rem;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}.colophon a{color:var(--ink-soft)}h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5rem}h1{font-size:clamp(2rem,5vw,2.9rem)}h2{font-size:1.4rem;margin-top:2.75rem}h3{font-size:1.05rem;margin-top:2rem;letter-spacing:-.01em}p{margin:0 0 1.15rem}a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule)}a:hover{text-decoration-color:var(--debit)}code{font-family:var(--mono);font-size:.86em;background:var(--surface);padding:.1em .32em;border-radius:2px}pre{font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--surface);border-left:2px solid var(--rule);padding:.9rem 1rem;overflow-x:auto}pre code{background:none;padding:0}blockquote{margin:1.5rem 0;padding-left:1rem;border-left:2px solid var(--debit);font-style:italic;color:var(--ink-soft)}.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.75rem}.lede{font-size:1.2rem;line-height:1.5;color:var(--ink-soft);max-width:30rem}.hero{padding:4.5rem 0 3.5rem;border-bottom:1px solid var(--rule)}.assertion{font-family:var(--mono);font-size:clamp(.82rem,2.1vw,1rem);line-height:1.9;color:var(--ink-soft);margin:0 0 2.5rem;white-space:pre;overflow-x:auto;padding-bottom:.5rem}.assertion .fail{color:var(--debit)}.assertion .pass{color:var(--credit)}.assertion .note{color:var(--ink-faint)}.hero h1{max-width:22ch}.prose{max-width:var(--measure);padding:3rem 0 0}.prose>*{max-width:var(--measure)}.evidence{font-family:var(--mono);font-size:.75rem;line-height:1.6;color:var(--ink-soft);border-left:2px solid var(--rule);padding:.15rem 0 .15rem .8rem;margin:.4rem 0 1.4rem}.evidence .label{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.35rem}.evidence.fail{border-left-color:var(--debit)}.evidence.fail .label{color:var(--debit)}.evidence.pass{border-left-color:var(--credit)}.evidence.pass .label{color:var(--credit)}@media (min-width: 68rem){.evidence{float:right;clear:right;width:var(--margin-w);margin-right:calc(-1 * (var(--margin-w) + var(--gap)));margin-top:.5rem;margin-bottom:1.75rem}}.entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.entries li{border-bottom:1px solid var(--rule)}.entries a.row{display:block;padding:1.5rem 0;text-decoration:none}.entries a.row:hover .title{text-decoration:underline;text-decoration-color:var(--debit);text-underline-offset:4px}.entries .title{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;display:block;margin-bottom:.35rem}.entries .dek{color:var(--ink-soft);font-size:.98rem;max-width:46rem;margin:0}.entries .meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-top:.6rem;display:block}.section{padding:3.5rem 0 0}.section>h2{margin-top:0;font-size:1rem;font-family:var(--mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1.5rem}.stack{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:1rem;margin-top:3rem}.backlink{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-decoration:none;display:inline-block;margin-top:3.5rem}.backlink:hover{color:var(--debit)}:focus-visible{outline:2px solid var(--debit);outline-offset:3px}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}.prose:after{content:"";display:block;clear:both}
+</style></head> <body> <div class="shell"> <nav class="masthead"> <a class="wordmark" href="/">Soham More</a> <a href="#" aria-current="page">Projects</a> <a href="#">Writing</a> <a href="#">About</a> <a href="https://github.com/Soham12-more">GitHub</a> </nav> <main>  <header style="padding: 3.5rem 0 0; max-width: 40rem;"> <span class="eyebrow">Aug 2026 — present · Java 21 · Spring Boot 3 · PostgreSQL</span> <h1>A banking API that refuses to create money</h1> <p class="lede">A Spring Boot REST API with a double-entry ledger, built to survive concurrent transfers, duplicate requests, and its own bugs.</p> </header> <article class="prose"> <p>I had a “Banking Management System” on my resume that was really a JDBC exercise:
+a balance column, an <code>UPDATE</code>, and no story about what happens when two transfers
+touch the same account at the same time. I rebuilt it to answer that question
+properly.</p>
+<p>The core rule is that no code path may write an unpaired ledger row. Every
+movement of money is two entries that sum to zero. Deposits and withdrawals pair
+against a seeded <code>SYSTEM-CASH-USD</code> account rather than appearing from nowhere,
+and <code>openAccount</code> takes no opening balance, because seeded money would be money
+without a counterparty.</p>
+<div class="evidence pass">
+<span class="label">Invariant, checked ~20 times across the suite</span>
+sum(credits) − sum(debits) = 0<br>
+over the whole ledger, after every test
+</div>
+<p>That rule is only worth anything if something checks it. Two things do: a native
+<code>findReconciliationBreaks()</code> query that flags any account whose balance
+disagrees with the sum of its ledger entries, and a whole-ledger assertion that
+credits minus debits equals zero. The second one is what caught the bug below.</p>
+<h2 id="the-bug-that-made-the-project">The bug that made the project</h2>
+<p>The first full run of the concurrency suite failed conservation. The ledger
+balanced to 2450.0000 where it should have balanced to 2000.0000. Money was being
+created, and nothing had gone wrong in any way the system could see: no
+exception, no deadlock, no failed lock acquisition.</p>
+<div class="evidence fail">
+<span class="label">Symptom</span>
+expected 2000.0000<br>
+actual   2450.0000<br><br>
+Lock acquired. Query issued.<br>
+Value stale anyway.
+</div>
+<p>The cause was one line that ran before the locks. <code>resolveCurrency()</code> called
+<code>accounts.findById(sourceId)</code> to stamp a currency onto the transfer request. That
+put the source <code>Account</code> into the Hibernate persistence context. When
+<code>findByIdForUpdate</code> ran a moment later, Hibernate did issue the
+<code>SELECT ... FOR UPDATE</code> — the lock was genuinely taken — but the first-level cache
+returned the already-loaded instance and discarded the fresh column values.</p>
+<p>So the lock was held over a read that had already gone stale. A textbook lost
+update, produced by a caching layer doing exactly what it is designed to do.</p>
+<p>The fix is a scalar projection: <code>findCurrencyById</code> returns a <code>String</code> and
+materialises no entity, so nothing enters the persistence context before the
+lock. <code>findByIdForUpdate</code> now carries a comment explaining the trap, because the
+next person to add a convenience lookup above it will reintroduce the bug
+otherwise.</p>
+<p><a href="#">I wrote this one up at length.</a></p>
+<h2 id="proving-the-lock-ordering-actually-does-something">Proving the lock ordering actually does something</h2>
+<p>Transfers lock accounts in ascending ID order, which is the standard defence
+against two opposing transfers deadlocking. Every test passed with that rule in
+place — but tests passing is not evidence that the rule is why.</p>
+<p>So I removed it. I replaced the ascending-ID ordering with plain
+source-then-destination locking and re-ran the opposing-transfer test.</p>
+<div class="evidence fail">
+<span class="label">Ordering removed</span>
+SQLSTATE 40P01<br>
+deadlock detected × 6<br>
+at ~1s intervals
+</div>
+<p>Postgres detected the deadlock six times, roughly a second apart. I put the rule
+back and the suite went green again. The test now demonstrably fails for the
+right reason rather than passing by accident.</p>
+<p>I chose pessimistic locking over optimistic for a reason I can defend:
+contention here is the normal case, not the exception. Under optimistic locking,
+retries degrade toward livelock, rollback is expensive once three rows are
+already written, and every retry churns the idempotency index.</p>
+<h2 id="idempotency-that-survives-a-crash">Idempotency that survives a crash</h2>
+<p>A client that retries a transfer after a timeout must not move money twice. The
+key is claimed under a unique constraint before the account locks are taken, and
+<code>TransferService</code> is deliberately <em>not</em> transactional, so the duplicate-key
+recovery path reads in a clean transaction rather than a poisoned one.</p>
+<p>Later I made the claim observable: it commits as <code>CLAIMED</code> before the money
+moves, then flips to <code>COMPLETED</code> or <code>FAILED</code>. This deliberately reverses a
+guarantee from the first version, where a failed transfer left no trace at all.
+The money guarantee is untouched — still zero ledger rows, still zero balance
+movement — but bookkeeping has to outlive the failure, or a crashed process is
+indistinguishable from a rejection.</p>
+<p>That introduced its own problem, which I hadn’t been asked to solve: a committed
+claim plus a crashed process wedges that key at HTTP 409 permanently. Claims
+older than a configured timeout can now be taken over through a conditional
+<code>UPDATE ... WHERE status = :expected</code>, so the database arbitrates the takeover
+rather than the application racing itself.</p>
+<div class="evidence pass">
+<span class="label">Constraint that carries the security property</span>
+UNIQUE NULLS NOT DISTINCT<br>
+(initiated_by_customer_id,<br>
+ idempotency_key)
+</div>
+<p>Idempotency keys are scoped per caller. The <code>NULLS NOT DISTINCT</code> is load-bearing:
+the customer column is nullable for system-initiated movements, and Postgres
+treats NULLs as distinct by default, so a plain composite unique would have
+enforced nothing on exactly the rows nobody is watching.</p>
+<h2 id="authorisation-and-one-trap-worth-naming">Authorisation, and one trap worth naming</h2>
+<p>Ownership is enforced with <code>@PreAuthorize</code> on the source account only — you may
+transfer <em>into</em> an account you don’t own, but not out of one. The refused
+transfer leaves <code>transfer_request.count()</code> unchanged, which proves the check
+short-circuits before the service stakes a claim or takes a lock.</p>
+<p>The trap: the transfer endpoint’s expression names a field on the request body,
+not <code>#accountId</code>. Copying <code>#accountId</code> from the account-scoped endpoints would
+still have compiled. SpEL resolves an unknown reference to <code>null</code>, and the
+ownership predicate fails closed on a null ID, so the endpoint would have refused
+everyone and looked correctly annotated while doing it. Against a predicate that
+failed <em>open</em> instead, the money-moving endpoint would have been completely
+unguarded. Both directions are tested.</p>
+<p>Login returns a byte-identical body for an unknown user and a disabled account,
+and hashes a decoy password when no user matches — otherwise the obvious early
+return answers in microseconds while a real wrong-password attempt takes
+BCrypt-slow time, and the timing difference is an account enumeration oracle.</p>
+<h2 id="where-it-stands">Where it stands</h2>
+<div class="evidence pass">
+<span class="label">Suite</span>
+54 tests · 0 failures · 0 skipped<br>
+12 test classes<br>
+Postgres via Testcontainers
+</div>
+<p>Phases 1 and 2 are complete and green. Known limitations are written down rather
+than hidden: only a USD system cash account exists, so non-USD accounts can’t yet
+be funded; there is no <code>lock_timeout</code>; access tokens last fifteen minutes with no
+refresh or revocation, though the JWT filter re-reads the user on every request,
+so disabling an account takes effect immediately.</p> <p class="stack"> <strong>Built with</strong> Java 21, Spring Boot 3, PostgreSQL, JPA/Hibernate, Flyway, Spring Security + JWT, Testcontainers, Maven  · <a href="https://github.com/Soham12-more/Banking-Management-System-">Source</a>  </p> </article> <a class="backlink" href="#">← All projects</a>  </main> <footer class="colophon"> <span>Soham More</span> <a href="mailto:sohamrmore@gmail.com">sohamrmore@gmail.com</a> <a href="https://github.com/Soham12-more">github.com/Soham12-more</a> </footer> </div> </body></html>
