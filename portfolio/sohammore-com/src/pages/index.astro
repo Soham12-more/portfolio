@@ -15,11 +15,6 @@ const nodes = [
   { key: "writing", label: "Writing", href: "/writing/", pos: "left" },
 ];
 
-const files = [
-  { name: "ledger-bug.log", href: "/writing/the-lost-update-a-lock-did-not-prevent/", tint: "var(--debit)", kind: "log" },
-  { name: "resume.pdf", href: "/resume.pdf", tint: "var(--credit)", kind: "pdf" },
-  { name: "cascadeshield.pdf", href: "/cascadeshield-paper.pdf", tint: "#ffa657", kind: "pdf" },
-];
 ---
 
 <Base title="Soham More — Java backend developer" bare>
@@ -42,24 +37,6 @@ const files = [
       </div>
     </header>
 
-    <div class="files">
-      {
-        files.map((f, i) => (
-          <a class="file" href={f.href} data-file={i}>
-            <svg viewBox="0 0 40 48" aria-hidden="true">
-              <path d="M4 2h22l10 10v34H4z" class="sheet" />
-              <path d="M26 2v10h10" class="fold" />
-              {f.kind === "pdf" ? (
-                <text x="20" y="36" text-anchor="middle" style={`fill:${f.tint}`}>PDF</text>
-              ) : (
-                <path d="M10 24h20M10 30h14M10 36h18" style={`stroke:${f.tint}`} class="lines" />
-              )}
-            </svg>
-            <span>{f.name}</span>
-          </a>
-        ))
-      }
-    </div>
 
     <nav class="orbit" aria-label="Sections">
       <div class="core" aria-hidden="true">
@@ -139,7 +116,7 @@ const files = [
         <time id="clock">&nbsp;</time>
       </div>
       <div class="edition">
-        Portfolio — 3rd Edition<br />
+        Portfolio<br />
         <span>Backend / Developer</span>
       </div>
       <div class="avail"><span></span>Available to work</div>
@@ -192,43 +169,6 @@ const files = [
   .ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; }
   .ico.txt { font-family: var(--mono); font-size: 0.8rem; }
 
-  /* desktop files */
-  .files {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-  }
-  .file {
-    pointer-events: auto;
-    position: absolute;
-    width: 7rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    border-radius: 8px;
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-    text-align: center;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-  }
-  .file[data-file="0"] { left: 5rem; top: 9rem; }
-  .file[data-file="1"] { left: 12.5rem; top: 9rem; }
-  .file[data-file="2"] { left: 5rem; top: 17rem; }
-  .file:hover span, .file:focus-visible span { background: #2541ff; color: #fff; }
-  .file.dragging { cursor: grabbing; }
-  .file svg { width: 40px; height: 48px; }
-  .file .sheet { fill: #262629; stroke: #55555c; stroke-width: 1.5; }
-  .file .fold { fill: none; stroke: #55555c; stroke-width: 1.5; }
-  .file .lines { fill: none; stroke-width: 1.5; }
-  .file text { font-family: var(--mono); font-size: 9px; font-weight: 700; }
-  .file span { padding: 0.1rem 0.3rem; border-radius: 3px; white-space: nowrap; }
 
   /* orbit */
   .orbit {
@@ -405,19 +345,9 @@ const files = [
   .avail { justify-self: end; display: flex; align-items: center; gap: 0.5rem; color: var(--ink); }
   .avail span { width: 8px; height: 8px; border-radius: 50%; background: var(--credit); }
 
-  /* phones: files become a row, no dragging */
+  /* phones */
   @media (max-width: 760px) {
-    .files {
-      position: static;
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      pointer-events: auto;
-      padding-top: 0.5rem;
-    }
-    .file { position: static; width: auto; min-width: 5.5rem; font-size: 0.62rem; cursor: pointer; touch-action: auto; }
     .bar-side .ico.hide-sm { display: none; }
-    .desk { grid-template-rows: auto auto 1fr auto; }
     .orbit { margin: 2rem 0; }
     .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .avail { justify-self: center; }
@@ -482,41 +412,4 @@ const files = [
     if (e.key === "Escape") closeAll();
   });
 
-  // Draggable desktop files. A drag never counts as a click.
-  const wide = window.matchMedia("(min-width: 761px)");
-  document.querySelectorAll<HTMLAnchorElement>(".file").forEach((f) => {
-    let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
-    f.addEventListener("pointerdown", (e) => {
-      if (!wide.matches || e.button !== 0) return;
-      down = true;
-      moved = false;
-      sx = e.clientX;
-      sy = e.clientY;
-      ox = f.offsetLeft;
-      oy = f.offsetTop;
-      f.setPointerCapture(e.pointerId);
-    });
-    f.addEventListener("pointermove", (e) => {
-      if (!down) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!moved && Math.hypot(dx, dy) < 4) return;
-      moved = true;
-      f.classList.add("dragging");
-      f.style.left = `${ox + dx}px`;
-      f.style.top = `${oy + dy}px`;
-    });
-    const end = () => {
-      down = false;
-      f.classList.remove("dragging");
-    };
-    f.addEventListener("pointerup", end);
-    f.addEventListener("pointercancel", end);
-    f.addEventListener("click", (e) => {
-      if (moved) {
-        e.preventDefault();
-        moved = false;
-      }
-    });
-    f.addEventListener("dragstart", (e) => e.preventDefault());
-  });
 </script>
