@@ -1,0 +1,522 @@
+---
+import Base from "../layouts/Base.astro";
+
+const projects = (await Astro.glob("./projects/*.md")).sort(
+  (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99)
+);
+const posts = (await Astro.glob("./writing/*.md")).sort(
+  (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99)
+);
+
+const nodes = [
+  { key: "work", label: "Work", href: "/projects/", pos: "top" },
+  { key: "contact", label: "Contact", href: "mailto:sohamrmore@gmail.com", pos: "right" },
+  { key: "about", label: "About", href: "/about/", pos: "bottom" },
+  { key: "writing", label: "Writing", href: "/writing/", pos: "left" },
+];
+
+const files = [
+  { name: "ledger-bug.log", href: "/writing/the-lost-update-a-lock-did-not-prevent/", tint: "var(--debit)", kind: "log" },
+  { name: "resume.pdf", href: "/resume.pdf", tint: "var(--credit)", kind: "pdf" },
+  { name: "cascadeshield.pdf", href: "/cascadeshield-paper.pdf", tint: "#ffa657", kind: "pdf" },
+];
+---
+
+<Base title="Soham More — Java backend developer" bare>
+  <div class="desk">
+    <header class="bar">
+      <div class="bar-side">
+        <a class="ico" href="https://github.com/Soham12-more" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5 2 8l3 3M11 5l3 3-3 3" /></svg>
+        </a>
+        <a class="ico hide-sm" href="/resume.pdf" aria-label="Resume (PDF)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM6 8h4M6 11h4" /></svg>
+        </a>
+        <a class="ico hide-sm" href="mailto:sohamrmore@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" /><path d="m2 4 6 5 6-5" /></svg>
+        </a>
+      </div>
+      <h1 class="name">Soham More</h1>
+      <div class="bar-side right">
+        <a class="ico txt" href="https://linkedin.com/in/soham-more-12sept2005" aria-label="LinkedIn">in</a>
+      </div>
+    </header>
+
+    <div class="files">
+      {
+        files.map((f, i) => (
+          <a class="file" href={f.href} data-file={i}>
+            <svg viewBox="0 0 40 48" aria-hidden="true">
+              <path d="M4 2h22l10 10v34H4z" class="sheet" />
+              <path d="M26 2v10h10" class="fold" />
+              {f.kind === "pdf" ? (
+                <text x="20" y="36" text-anchor="middle" style={`fill:${f.tint}`}>PDF</text>
+              ) : (
+                <path d="M10 24h20M10 30h14M10 36h18" style={`stroke:${f.tint}`} class="lines" />
+              )}
+            </svg>
+            <span>{f.name}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <nav class="orbit" aria-label="Sections">
+      <div class="core" aria-hidden="true">
+        <span class="core-dot"></span>
+        <span class="hint" id="hint">click a dot</span>
+      </div>
+      {
+        nodes.map((n) => (
+          <a class={`node ${n.pos}`} href={n.href} data-open={n.key}>
+            <span class="dot"></span>
+            <span class="label">{n.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <section class="win" id="win-work" aria-labelledby="t-work" hidden>
+      <div class="win-bar"><h2 id="t-work">~/work</h2><button class="close" aria-label="Close">✕</button></div>
+      <ul class="win-list">
+        {
+          projects.map((p) => (
+            <li>
+              <a href={p.url}>
+                <strong>{p.frontmatter.title.split(/ [—-] /)[0]}</strong>
+                <span>{p.frontmatter.dek}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="win-more" href="/projects/">All projects →</a>
+    </section>
+
+    <section class="win" id="win-writing" aria-labelledby="t-writing" hidden>
+      <div class="win-bar"><h2 id="t-writing">~/writing</h2><button class="close" aria-label="Close">✕</button></div>
+      <ul class="win-list">
+        {
+          posts.map((p) => (
+            <li>
+              <a href={p.url}>
+                <em>{p.frontmatter.meta.split(" · ")[0]}</em>
+                <strong>{p.frontmatter.title}</strong>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="win" id="win-about" aria-labelledby="t-about" hidden>
+      <div class="win-bar"><h2 id="t-about">~/about</h2><button class="close" aria-label="Close">✕</button></div>
+      <div class="win-body">
+        <p class="big">Backend systems, and the bugs that never throw an exception.</p>
+        <p>
+          Final-year Computer Engineering student at NMIMS Navi Mumbai. Java Developer
+          Intern at Mainfreight India, Jul–Oct 2026. I work in Java and Spring Boot,
+          and co-authored a paper on circuit-breaker behaviour in Resilience4j,
+          accepted at ICCIconf 2026.
+        </p>
+        <a class="win-more" href="/about/">More about me →</a>
+      </div>
+    </section>
+
+    <section class="win" id="win-contact" aria-labelledby="t-contact" hidden>
+      <div class="win-bar"><h2 id="t-contact">~/contact</h2><button class="close" aria-label="Close">✕</button></div>
+      <div class="win-body links">
+        <a class="big" href="mailto:sohamrmore@gmail.com">sohamrmore@gmail.com</a>
+        <a href="https://github.com/Soham12-more">github.com/Soham12-more ↗</a>
+        <a href="https://linkedin.com/in/soham-more-12sept2005">LinkedIn ↗</a>
+        <a href="/resume.pdf">Resume (PDF) ↗</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="loc">
+        MUMBAI IN · 19.08°N 72.88°E · UTC+5:30<br />
+        <time id="clock">&nbsp;</time>
+      </div>
+      <div class="edition">
+        Portfolio — 3rd Edition<br />
+        <span>Backend / Developer</span>
+      </div>
+      <div class="avail"><span></span>Available to work</div>
+    </footer>
+  </div>
+</Base>
+
+<style is:global>
+  body.is-desk {
+    background: var(--ground);
+    font-family: var(--body);
+    overflow-x: hidden;
+  }
+  .desk {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: var(--body);
+  }
+
+  /* top bar */
+  .bar {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.75rem 1rem;
+  }
+  .bar-side { display: flex; gap: 0.25rem; }
+  .bar-side.right { justify-content: flex-end; }
+  .name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .ico:hover { color: var(--ink); background: var(--surface); }
+  .ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .ico.txt { font-family: var(--mono); font-size: 0.8rem; }
+
+  /* desktop files */
+  .files {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .file {
+    pointer-events: auto;
+    position: absolute;
+    width: 7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    text-align: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .file[data-file="0"] { left: 5rem; top: 9rem; }
+  .file[data-file="1"] { left: 12.5rem; top: 9rem; }
+  .file[data-file="2"] { left: 5rem; top: 17rem; }
+  .file:hover span, .file:focus-visible span { background: #2541ff; color: #fff; }
+  .file.dragging { cursor: grabbing; }
+  .file svg { width: 40px; height: 48px; }
+  .file .sheet { fill: #262629; stroke: #55555c; stroke-width: 1.5; }
+  .file .fold { fill: none; stroke: #55555c; stroke-width: 1.5; }
+  .file .lines { fill: none; stroke-width: 1.5; }
+  .file text { font-family: var(--mono); font-size: 9px; font-weight: 700; }
+  .file span { padding: 0.1rem 0.3rem; border-radius: 3px; white-space: nowrap; }
+
+  /* orbit */
+  .orbit {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    justify-self: center;
+    width: 17rem;
+    height: 17rem;
+  }
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+  }
+  .core-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  .hint {
+    position: absolute;
+    top: 1.75rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(237, 237, 238, 0.12); }
+    50% { box-shadow: 0 0 0 10px rgba(237, 237, 238, 0); }
+  }
+  .node {
+    position: absolute;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .node.top { left: 50%; top: 8%; }
+  .node.right { left: 92%; top: 50%; }
+  .node.bottom { left: 50%; top: 92%; }
+  .node.left { left: 8%; top: 50%; }
+  .node .dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .node:hover .dot, .node:focus-visible .dot { transform: scale(1.5); }
+  .node.active .dot { background: var(--credit); }
+  .node .label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .node.top .label { transform: translate(-50%, calc(-50% - 22px)); }
+  .node.bottom .label { transform: translate(-50%, calc(-50% + 22px)); }
+  .node.right .label { transform: translate(calc(-50% + 20px), -50%) rotate(90deg); }
+  .node.left .label { transform: translate(calc(-50% - 20px), -50%) rotate(-90deg); }
+
+  /* windows */
+  .win {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 5rem;
+    width: min(38rem, calc(100% - 2rem));
+    max-height: calc(100% - 10rem);
+    overflow: auto;
+    transform: translateX(-50%);
+    background: #161618;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    animation: pop 0.18s ease-out;
+  }
+  .win[hidden] { display: none; }
+  @keyframes pop {
+    from { opacity: 0; transform: translateX(-50%) scale(0.97); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+  }
+  .win-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    background: #161618;
+  }
+  .win-bar h2 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-faint);
+  }
+  .close {
+    width: 2.75rem;
+    height: 2.5rem;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    border-radius: 8px;
+  }
+  .close:hover { background: var(--surface); }
+  .win-list { list-style: none; margin: 0; padding: 0.25rem 1.25rem 0.5rem; }
+  .win-list li + li { border-top: 1px solid #232327; }
+  .win-list a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 0;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .win-list a:hover strong { text-decoration: underline; text-decoration-color: var(--credit); text-underline-offset: 3px; }
+  .win-list strong { font-weight: 600; font-size: 0.98rem; }
+  .win-list span { font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft); }
+  .win-list em { font-style: normal; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; }
+  .win-more {
+    display: block;
+    padding: 0.9rem 1.25rem 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--credit);
+    text-decoration: none;
+  }
+  .win-body { padding: 1.25rem 1.25rem 0.25rem; }
+  .win-body p { color: var(--ink-soft); font-size: 0.95rem; }
+  .win-body .big { color: var(--ink); font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+  .win-body .win-more { padding: 0 0 1.1rem; }
+  .win-body.links { display: grid; gap: 0.75rem; padding-bottom: 1.5rem; }
+  .win-body.links a { color: var(--ink); text-decoration: none; }
+  .win-body.links a:hover { color: var(--credit); }
+
+  /* footer */
+  .foot {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+  }
+  .foot time { color: var(--ink); }
+  .edition { text-align: center; font-family: var(--body); font-size: 0.9rem; color: var(--ink); }
+  .edition span { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint); }
+  .avail { justify-self: end; display: flex; align-items: center; gap: 0.5rem; color: var(--ink); }
+  .avail span { width: 8px; height: 8px; border-radius: 50%; background: var(--credit); }
+
+  /* phones: files become a row, no dragging */
+  @media (max-width: 760px) {
+    .files {
+      position: static;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      pointer-events: auto;
+      padding-top: 0.5rem;
+    }
+    .file { position: static; width: auto; min-width: 5.5rem; font-size: 0.62rem; cursor: pointer; touch-action: auto; }
+    .bar-side .ico.hide-sm { display: none; }
+    .desk { grid-template-rows: auto auto 1fr auto; }
+    .orbit { margin: 2rem 0; }
+    .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .avail { justify-self: center; }
+    .win { position: fixed; top: 4rem; max-height: calc(100svh - 5rem); }
+  }
+</style>
+
+<script>
+  // Clock, in Mumbai time.
+  const clock = document.getElementById("clock");
+  const tick = () => {
+    if (!clock) return;
+    clock.textContent = new Date()
+      .toLocaleString("en-GB", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      })
+      .toUpperCase();
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  // Orbit menu: open a window instead of leaving the page.
+  // Without JS the nodes are plain links, so nothing is lost.
+  const hint = document.getElementById("hint");
+  const nodes = document.querySelectorAll<HTMLAnchorElement>(".node");
+  const wins = document.querySelectorAll<HTMLElement>(".win");
+  let opener: HTMLElement | null = null;
+
+  const closeAll = () => {
+    wins.forEach((w) => (w.hidden = true));
+    nodes.forEach((n) => n.classList.remove("active"));
+    if (hint) hint.textContent = "click a dot";
+    opener?.focus();
+    opener = null;
+  };
+
+  nodes.forEach((n) =>
+    n.addEventListener("click", (e) => {
+      const key = n.dataset.open;
+      const win = document.getElementById(`win-${key}`);
+      if (!win) return;
+      e.preventDefault();
+      const wasOpen = !win.hidden;
+      closeAll();
+      if (wasOpen) return;
+      win.hidden = false;
+      n.classList.add("active");
+      opener = n;
+      if (hint) hint.textContent = `/${key}`;
+      win.querySelector<HTMLElement>(".close")?.focus();
+    })
+  );
+  document.querySelectorAll(".close").forEach((b) => b.addEventListener("click", closeAll));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAll();
+  });
+
+  // Draggable desktop files. A drag never counts as a click.
+  const wide = window.matchMedia("(min-width: 761px)");
+  document.querySelectorAll<HTMLAnchorElement>(".file").forEach((f) => {
+    let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
+    f.addEventListener("pointerdown", (e) => {
+      if (!wide.matches || e.button !== 0) return;
+      down = true;
+      moved = false;
+      sx = e.clientX;
+      sy = e.clientY;
+      ox = f.offsetLeft;
+      oy = f.offsetTop;
+      f.setPointerCapture(e.pointerId);
+    });
+    f.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 4) return;
+      moved = true;
+      f.classList.add("dragging");
+      f.style.left = `${ox + dx}px`;
+      f.style.top = `${oy + dy}px`;
+    });
+    const end = () => {
+      down = false;
+      f.classList.remove("dragging");
+    };
+    f.addEventListener("pointerup", end);
+    f.addEventListener("pointercancel", end);
+    f.addEventListener("click", (e) => {
+      if (moved) {
+        e.preventDefault();
+        moved = false;
+      }
+    });
+    f.addEventListener("dragstart", (e) => e.preventDefault());
+  });
+</script>
